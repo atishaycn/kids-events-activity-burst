@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activity Burst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/activity-burst.css" />
+  </head>
+  <body class="burst-page">
+    <main class="burst-shell">
+      <a class="page-back" href="https://github.com/atishaycn">Back to all concepts</a>
+
+      <section class="burst-hero">
+        <div class="burst-copy">
+          <span class="eyebrow">Concept 04 · Bright activity board</span>
+          <h1>Activity Burst</h1>
+          <p>
+            A more playful browse for families who want to start with energy and mood, then
+            pick something nearby that feels fun right now.
+          </p>
+          <div class="mood-tags">
+            <span>Messy</span>
+            <span>Curious</span>
+            <span>Calm</span>
+            <span>Move around</span>
+          </div>
+        </div>
+        <div class="burst-orbit">
+          <div class="orbit-card orbit-a">Outdoor</div>
+          <div class="orbit-card orbit-b">Science</div>
+          <div class="orbit-card orbit-c">Cooking</div>
+        </div>
+      </section>
+
+      <section class="burst-grid" id="burstGrid"></section>
+    </main>
+
+    <script src="data/events.js"></script>
+    <script>
+      const palette = ["sun", "leaf", "sky", "melon", "cream", "ink"];
+      const events = window.kidsEvents.events;
+
+      document.getElementById("burstGrid").innerHTML = events
+        .map(
+          (event, index) => `
+            <article class="burst-card burst-${palette[index % palette.length]}">
+              <div class="burst-topline">
+                <span>${event.category}</span>
+                <span>${event.distance}</span>
+              </div>
+              <h2>${event.title}</h2>
+              <p>${event.note}</p>
+              <div class="burst-meta">
+                <span>${event.date}</span>
+                <span>${event.time}</span>
+                <span>${event.ageRange}</span>
+              </div>
+              <footer>
+                <strong>${event.price}</strong>
+                <span>${event.spots}</span>
+              </footer>
+            </article>
+          `
+        )
+        .join("");
+    </script>
+  </body>
+</html>

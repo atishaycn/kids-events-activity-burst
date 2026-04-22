@@ -1,0 +1,243 @@
+.burst-page {
+  background:
+    radial-gradient(circle at top left, rgba(255, 179, 97, 0.2), transparent 24%),
+    radial-gradient(circle at top right, rgba(118, 198, 167, 0.18), transparent 26%),
+    linear-gradient(180deg, #fff8ec 0%, #fff3e5 34%, #f8eedf 100%);
+}
+
+.burst-shell {
+  width: min(calc(100% - 32px), 1300px);
+  margin: 0 auto;
+  padding: 20px 0 56px;
+}
+
+.burst-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  gap: 22px;
+  align-items: center;
+  min-height: calc(82dvh - 40px);
+}
+
+.burst-copy h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(3.3rem, 9vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+}
+
+.burst-copy p {
+  max-width: 44ch;
+  margin: 0;
+  color: rgba(24, 22, 19, 0.72);
+  line-height: 1.72;
+}
+
+.mood-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.mood-tags span {
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(24, 22, 19, 0.08);
+}
+
+.burst-orbit {
+  position: relative;
+  min-height: 360px;
+}
+
+.orbit-card {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  color: #181613;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  box-shadow: 0 22px 60px rgba(91, 62, 17, 0.12);
+  animation: float 6s ease-in-out infinite;
+}
+
+.orbit-a {
+  width: 180px;
+  height: 180px;
+  top: 14%;
+  left: 6%;
+  background: #ffc86d;
+}
+
+.orbit-b {
+  width: 220px;
+  height: 220px;
+  right: 12%;
+  top: 0;
+  background: #9cd4ff;
+  animation-delay: 0.8s;
+}
+
+.orbit-c {
+  width: 200px;
+  height: 200px;
+  left: 28%;
+  bottom: 0;
+  background: #99d8b4;
+  animation-delay: 1.6s;
+}
+
+.burst-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.burst-card {
+  padding: 22px;
+  border-radius: 32px;
+  border: 1px solid rgba(24, 22, 19, 0.08);
+  box-shadow: 0 16px 48px rgba(91, 62, 17, 0.08);
+}
+
+.burst-card:nth-child(1) {
+  grid-column: span 7;
+  min-height: 320px;
+}
+
+.burst-card:nth-child(2) {
+  grid-column: span 5;
+}
+
+.burst-card:nth-child(3) {
+  grid-column: span 4;
+}
+
+.burst-card:nth-child(4) {
+  grid-column: span 4;
+}
+
+.burst-card:nth-child(5) {
+  grid-column: span 4;
+}
+
+.burst-card:nth-child(6) {
+  grid-column: span 12;
+}
+
+.burst-card h2 {
+  margin: 16px 0 10px;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: -0.06em;
+}
+
+.burst-card p {
+  margin: 0;
+  line-height: 1.66;
+  color: rgba(24, 22, 19, 0.7);
+}
+
+.burst-topline,
+.burst-meta,
+.burst-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.burst-topline span,
+.burst-meta span,
+.burst-card footer span {
+  color: rgba(24, 22, 19, 0.6);
+}
+
+.burst-meta {
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.burst-card footer {
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(24, 22, 19, 0.08);
+}
+
+.burst-card footer strong {
+  font-size: 1.1rem;
+}
+
+.burst-sun {
+  background: linear-gradient(180deg, #fff1b8 0%, #ffe08a 100%);
+}
+
+.burst-leaf {
+  background: linear-gradient(180deg, #e5f7ea 0%, #cdeed7 100%);
+}
+
+.burst-sky {
+  background: linear-gradient(180deg, #e7f3ff 0%, #cde5ff 100%);
+}
+
+.burst-melon {
+  background: linear-gradient(180deg, #ffe6df 0%, #ffc9bb 100%);
+}
+
+.burst-cream {
+  background: linear-gradient(180deg, #fffdf5 0%, #fff6dd 100%);
+}
+
+.burst-ink {
+  background: linear-gradient(180deg, #f0efe9 0%, #ddd8cb 100%);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 980px) {
+  .burst-hero,
+  .burst-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .burst-card,
+  .burst-card:nth-child(1),
+  .burst-card:nth-child(2),
+  .burst-card:nth-child(3),
+  .burst-card:nth-child(4),
+  .burst-card:nth-child(5),
+  .burst-card:nth-child(6) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .burst-shell {
+    width: min(calc(100% - 20px), 1300px);
+  }
+
+  .orbit-a,
+  .orbit-b,
+  .orbit-c {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 110px;
+  }
+
+  .burst-orbit {
+    display: grid;
+    gap: 12px;
+    min-height: auto;
+  }
+}
